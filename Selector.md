@@ -11,11 +11,9 @@ CSS ハックを使って、特定のブラウザのバージョンのみに CSS
   </tr>
   <tr>
     <td colspan="5">
-      <div class="highlight highlight-source-scss">
-        <pre><code>
+      <pre lang="scss"><code>
 @include _hack($target);
 </code></pre>
-      </div>
     </td>
   </tr>
   <tr>
