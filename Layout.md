@@ -100,3 +100,152 @@
 ```
 
 3:2 のアスペクト比が固定された領域をはみ出した場合は、内容に合わせて高さが自動調整されます。
+
+
+# _clearfix() ![](https://img.shields.io/badge/%2B-v0.1.1-green.svg)
+
+`float` の解除をします。
+
+<table>
+  <tr>
+    <th>Parameter</th>
+    <th>Type</th>
+    <th>Default</th>
+    <th>Description</th>
+  </tr>
+  <tr>
+    <td colspan="4">
+      <pre lang="scss"><code>
+@include _clearfix();
+</code></pre>
+    </td>
+  </tr>
+</table>
+
+**Example:**
+
+```scss
+// SCSS
+.element {
+  @include _clearfix;
+}
+```
+```css
+/* CSS */
+.element::after {
+  display: block;
+  content: '';
+  clear: both;
+}
+```
+
+
+# _sticky-footer() ![](https://img.shields.io/badge/%2B-v0.0.2-green.svg)
+
+内容が少ない場合でも、フッターを常に下部に固定します。
+
+<table>
+  <tr>
+    <th>Parameter</th>
+    <th>Type</th>
+    <th>Default</th>
+    <th colspan="2">Description</th>
+  </tr>
+  <tr>
+    <td colspan="5">
+      <pre lang="scss"><code>
+@include _sticky-footer([$main, $footer, $type]);
+</code></pre>
+    </td>
+  </tr>
+  <tr>
+    <td><code>$main</code></td>
+    <td>String</td>
+    <td><code>.main</code></td>
+    <td colspan="2">main selector (required if <code>$type</code> is <code>table</code> or <code>flex</code>)</td>
+  </tr>
+  <tr>
+    <td><code>$footer</code></td>
+    <td>String</td>
+    <td><code>.footer</code></td>
+    <td colspan="2">footer selector (required if <code>$type is <code>flex</code> or <code>sticky</code>)</td>
+  </tr>
+  <tr>
+    <td rowspan="5"><code>$type</code></td>
+    <td rowspan="5">String</td>
+    <td rowspan="5"><code>flex</code></td>
+    <td colspan="2">method to use</td>
+  </tr>
+  <tr>
+    <td><code>table</code></td>
+    <td>use <code>display: table;</code></td>
+  </tr>
+  <tr>
+    <td><code>flex</code></td>
+    <td>use <code>display: flex;</code></td>
+  </tr>
+  <tr>
+    <td><code>grid</code></td>
+    <td>use <code>display: grid;</code></td>
+  </tr>
+  <tr>
+    <td><code>sticky</code></td>
+    <td>use <code>position: sticky;</code></td>
+  </tr>
+</table>
+
+**Example 1:**
+
+```html
+<html>
+<body>
+  <div class="main">main</div>
+  <div class="footer">footer</div>
+</body>
+</html>
+```
+```scss
+// SCSS
+@include _sticky-footer();
+````
+```css
+/* CSS */
+html, body {
+  height: 100%;
+}
+body {
+  display: flex;
+  flex-direction: column;
+}
+.main {
+  flex: 1 0 auto;
+}
+.footer {
+  flex-shrink: 0;
+}
+```
+
+**Example 2:**
+
+```html
+<html>
+<body>
+  <div>main</div>
+  <div>footer</div>
+</body>
+</html>
+```
+```scss
+// SCSS
+@include _sticky-footer($type: grid);
+```
+```css
+/* CSS */
+html, body {
+  height: 100%;
+}
+body {
+  display: grid;
+  grid-template-rows: 1fr auto;
+}
+```
