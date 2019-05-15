@@ -196,6 +196,8 @@
 
 **Example 1:**
 
+![](https://user-images.githubusercontent.com/35029412/57773041-0962bc00-7752-11e9-9a7b-bd62d98666a4.png)
+
 ```html
 <html>
 <body>
@@ -226,6 +228,8 @@ body {
 ```
 
 **Example 2:**
+
+![](https://user-images.githubusercontent.com/35029412/57773041-0962bc00-7752-11e9-9a7b-bd62d98666a4.png)
 
 ```html
 <html>
