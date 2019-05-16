@@ -1,3 +1,8 @@
+- [_aspect-ratio()](https://github.com/takamoso/tatami/wiki/Layout#_aspect-ratio-)
+- [_clearfix()](https://github.com/takamoso/tatami/wiki/Layout#_clearfix-)
+- [_sticky-footer()](https://github.com/takamoso/tatami/wiki/Layout#_sticky-footer-)
+- [_z-index()](https://github.com/takamoso/tatami/wiki/Layout#_z-index-)
+
 # _aspect-ratio() ![](https://img.shields.io/badge/%2B-v0.1.3-green.svg)
 
 アスペクト比の固定をします。
