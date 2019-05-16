@@ -116,7 +116,7 @@
   <tr>
     <td colspan="4">
       <pre lang="scss"><code>
-@include _clearfix();
+@include _clearfix;
 </code></pre>
     </td>
   </tr>
@@ -253,3 +253,141 @@ body {
   grid-template-rows: 1fr auto;
 }
 ```
+
+
+# _z-index() ![](https://img.shields.io/badge/%2B-v0.0.2-green.svg)
+
+`z-index` 値を自動的に算出します。
+
+<table>
+  <tr>
+    <th>Parameter</th>
+    <th>Type</th>
+    <th>Default</th>
+    <th>Description</th>
+  </tr>
+  <tr>
+    <td colspan="5">
+      <pre lang="scss"><code>
+@include _z-index($keys...);
+</code></pre>
+    </td>
+  </tr>
+  <tr>
+    <td><code>$keys...</code></td>
+    <td>List</td>
+    <td>-</td>
+    <td>array of map keys</td>
+  </tr>
+</table>
+
+**Example 1:**
+
+```scss
+// SCSS
+// Before import @takamoso/tatami
+$_z-indexes: (
+  header,
+  main,
+  footer
+);
+
+@import '~@takamoso/tatami';
+
+.header {
+  z-index: _z-index(header);
+}
+.main {
+  z-index: _z-index(main);
+}
+.footer {
+  z-index: _z-index(footer);
+}
+```
+```css
+/* CSS */
+.header {
+  z-index: 1;
+}
+.main {
+  z-index: 2;
+}
+.footer {
+  z-index: 3;
+}
+```
+
+**Example 2:**
+
+```scss
+// SCSS
+// Before import @takamoso/tatami
+$_z-indexes: (
+  header,
+  main,
+  footer
+);
+$_z-index-reverse: true;
+
+@import '~@takamoso/tatami';
+
+.header {
+  z-index: _z-index(header);
+}
+.main {
+  z-index: _z-index(main);
+}
+.footer {
+  z-index: _z-index(footer);
+}
+```
+```css
+/* CSS */
+.header {
+  z-index: 3;
+}
+.main {
+  z-index: 2;
+}
+.footer {
+  z-index: 1;
+}
+```
+
+変数 `$_z-index-reverse` を `true` にすると逆順で出力します。
+
+**Example 3:**
+
+```scss
+// SCSS
+// Before import @takamoso/tatami
+$_z-indexes: (
+  header: (),
+  main: (
+    aside,
+    left,
+    right 
+  ),
+  footer: ()
+);
+
+@import '~@takamoso/tatami';
+
+.main .left {
+  z-index: _z-index(main, left);
+}
+.main .right {
+  z-index: _z-index(main, right);
+}
+```
+```css
+/* CSS */
+.main .left {
+  z-index: 2;
+}
+.main .right {
+  z-index: 3;
+}
+```
+
+ネストする際に下階層がない場合は空配列 `()` を指定しておきます。
