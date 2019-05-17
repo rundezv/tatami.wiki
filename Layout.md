@@ -1,7 +1,10 @@
-- [_aspect-ratio()](https://github.com/takamoso/tatami/wiki/Layout#_aspect-ratio-)
-- [_clearfix()](https://github.com/takamoso/tatami/wiki/Layout#_clearfix-)
-- [_sticky-footer()](https://github.com/takamoso/tatami/wiki/Layout#_sticky-footer-)
-- [_z-index()](https://github.com/takamoso/tatami/wiki/Layout#_z-index-)
+- [_aspect-ratio()](#_aspect-ratio())
+- [_clearfix()](#_clearfix())
+- [_sticky-footer()](#_sticky-footer())
+- [_z-index()](#_z-index())
+
+
+<a name="_aspect-ratio()"></a>
 
 # _aspect-ratio() ![](https://img.shields.io/badge/%2B-v0.1.3-green.svg)
 
@@ -107,6 +110,8 @@
 3:2 のアスペクト比が固定された領域をはみ出した場合は、内容に合わせて高さが自動調整されます。
 
 
+<a name="_clearfix()"></a>
+
 # _clearfix() ![](https://img.shields.io/badge/%2B-v0.1.1-green.svg)
 
 `float` の解除をします。
@@ -144,6 +149,8 @@
 }
 ```
 
+
+<a name="_sticky-footer()"></a>
 
 # _sticky-footer() ![](https://img.shields.io/badge/%2B-v0.0.2-green.svg)
 
@@ -259,6 +266,8 @@ body {
 }
 ```
 
+
+<a name="_z-index()"></a>
 
 # _z-index() ![](https://img.shields.io/badge/%2B-v0.0.2-green.svg)
 
