@@ -1,3 +1,9 @@
+- [_hack()](#_hack())
+- [_media()](#_media())
+
+
+<a name="_hack()"></a>
+
 # _hack() ![](https://img.shields.io/badge/%2B-v0.1.1-green.svg) ![](https://img.shields.io/badge/%E2%86%BB-v0.1.3-yellow.svg)
 
 CSS ハックを使って、特定のブラウザのバージョンのみに CSS を適用します。
@@ -57,6 +63,8 @@ _:-ms-fullscreen, :root .element {
 }
 ```
 
+
+<a name="_media()"></a>
 
 # _media() ![](https://img.shields.io/badge/%2B-v0.1.4-green.svg)
 
