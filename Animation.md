@@ -47,4 +47,24 @@
 }
 ```
 
-引数を指定しない場合は、変数
+引数を指定しない場合は、変数 `$_transition` に指定されたデフォルト値が使われます。
+
+**Example 2:**
+
+```scss
+// SCSS
+.element {
+  @include _transition(color .3s, background-color .2s linear);
+}
+```
+```css
+/* CSS */
+.element {
+  transition: color 0.3s, background-color 0.2s linear;
+}
+@media screen and (prefers-reduced-motion: reduce) {
+  .element {
+    transition: none;
+  }
+}
+```
