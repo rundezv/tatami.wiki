@@ -3,6 +3,8 @@
 
 <a name="_transition()"></a>
 
+<code>transition</code> プロパティの一括指定をします。
+
 # _transition() ![](https://img.shields.io/badge/%2B-v0.1.5-green.svg)
 
 <table>
