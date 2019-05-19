@@ -1,5 +1,6 @@
 - [_aspect-ratio()](#_aspect-ratio())
 - [_clearfix()](#_clearfix())
+- [_position()](#_position())
 - [_sticky-footer()](#_sticky-footer())
 - [_z-index()](#_z-index())
 
@@ -148,6 +149,79 @@
   clear: both;
 }
 ```
+
+
+<a name="_position()"></a>
+
+# _position() ![](https://img.shields.io/badge/%2B-v0.1.5-green.svg)
+
+<code>position</code> 関連プロパティを一括指定します。
+
+<table>
+  <tr>
+    <th>Parameter</th>
+    <th>Type</th>
+    <th>Default</th>
+    <th>Description</th>
+  </tr>
+  <tr>
+    <td colspan="4">
+      <pre lang="scss"><code>
+@include _position($type[, $positions...]);
+</code></pre>
+    </td>
+  </tr>
+  <tr>
+    <td><code>$type</code></td>
+    <td>String</td>
+    <td>-</td>
+    <td><code>position</code> property value</td>
+  </tr>
+  <tr>
+    <td><code>$positions...</code></td>
+    <td>List</td>
+    <td>-</td>
+    <td>like <code>margin</code> or <code>padding</code> property syntax
+</table>
+
+**Example 1:**
+
+```scss
+// SCSS
+.element {
+  @include _position(absolute, 0, 5px, 10px);
+}
+```
+```css
+/* CSS */
+.element {
+  position: absolute;
+  top: 0;
+  left: 5px;
+  right: 5px;
+  bottom: 10px;
+}
+```
+
+数値が3つ指定された場合は、上・左右・下になります。
+
+**Example 2:**
+
+```scss
+// SCSS
+.element {
+  @include _position(absolute, $left: 5px);
+}
+```
+```css
+/* CSS */
+.element {
+  position: absolute;
+  left: 5px;
+}
+```
+
+特定のプロパティにのみ値を指定する場合は変数 `$top` `$left` `$right` `$bottom` を使います。また、`null` を使って引数を指定する方法もあります。
 
 
 <a name="_sticky-footer()"></a>
