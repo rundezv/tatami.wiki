@@ -1,5 +1,6 @@
 - [_aspect-ratio()](#_aspect-ratio())
 - [_clearfix()](#_clearfix())
+- [_fluid()](#_fluid())
 - [_position()](#_position())
 - [_sticky-footer()](#_sticky-footer())
 - [_z-index()](#_z-index())
@@ -149,6 +150,161 @@
   clear: both;
 }
 ```
+
+
+<a name="_fluid()"></a>
+
+# _fluid ![](https://img.shields.io/badge/%2B-v0.0.2-green.svg) ![](https://img.shields.io/badge/%E2%86%BB-v0.1.7-yellow.svg)
+
+1次関数を利用して、画面幅に応じてプロパティの値が流動的に変化します。
+
+<table>
+  <tr>
+    <th>Parameter</th>
+    <th>Type</th>
+    <th>Default</th>
+    <th>Description</th>
+  </tr>
+  <tr>
+    <td colspan="4">
+      <pre lang="scss"><code>
+@include _fluid($property, $lists...);
+</code></pre>
+    </td>
+  </tr>
+  <tr>
+    <td><code>$property</code></td>
+    <td>String</td>
+    <td>-</td>
+    <td>name of css property</td>
+  </tr>
+  <tr>
+    <td><code>$lists...</code></td>
+    <td>List...</td>
+    <td>-</td>
+    <td>screen width in ascending order, coordinates(screen width, size)</td>
+</table>
+
+**Example 1:**
+
+```scss
+// SCSS
+body {
+  @include _fluid(font-size, 320px 14px, 1024px 16px);
+}
+```
+```css
+/* CSS */
+body {
+  font-size: 0.875em;
+}
+@media (min-width: 20em) {
+  body {
+    font-size: calc(0.28409vw + 0.81818em);
+  }
+}
+@media (min-width: 64em) {
+  body {
+    font-size: 1em;
+  }
+}
+```
+
+**Example 2:**
+
+```scss
+// SCSS
+body {
+  @include _fluid(font-size, 320px 14px, 768px 15px, 1024px 16px);
+}
+```
+```css
+/* CSS */
+body {
+  font-size: 0.875em;
+}
+@media (min-width: 20em) {
+  body {
+    font-size: calc(0.22321vw + 0.83036em);
+  }
+}
+@media (min-width: 48em) {
+  body {
+    font-size: calc(0.39062vw + 0.75em);
+  }
+}
+@media (min-width: 64em) {
+  body {
+    font-size: 1em;
+  }
+}
+```
+
+座標を何個でも追加できます。
+
+**Example 3:**
+
+```scss
+// SCSS
+html {
+  font-size: 10px
+}
+body {
+  @include _fluid(font-size, 320px 14px, 1024px 16px, 10px);
+}
+```
+```css
+/* CSS */
+html {
+  font-size: 10px;
+}
+body {
+  font-size: 1.4em;
+}
+@media (min-width: 20em) {
+  body {
+    font-size: calc(0.28409vw + 1.30909em);
+  }
+}
+@media (min-width: 64em) {
+  body {
+    font-size: 1.6em;
+  }
+}
+```
+
+アクセシビリティに配慮するため、`px` 値は `em` 値へ変換して出力されます。このように親要素 `html` のフォントサイズが `10px` の場合、最後の引数に `em` 値へ変換する際のベースとなるフォントサイズを指定できます。
+
+```scss
+// SCSS
+html {
+  font-size: 10px;
+}
+body {
+  @include _fluid(font-size, 320px 1em, 1024px 2em, 10px);
+}
+```
+```css
+/* CSS */
+html {
+  font-size: 10px;
+}
+body {
+  font-size: 1em;
+}
+@media (min-width: 20em) {
+  body {
+    font-size: calc(1.42045vw + 0.54545em);
+  }
+}
+@media (min-width: 64em) {
+  body {
+    font-size: 2em;
+  }
+}
+```
+
+もちろんフォントサイズを `em` 値で指定する際も、ベースとなるフォントサイズは `px` 値で指定すればうまく変換されます。
 
 
 <a name="_position()"></a>
