@@ -306,6 +306,33 @@ body {
 
 もちろんフォントサイズを `em` 値で指定する際も、ベースとなるフォントサイズは `px` 値で指定すればうまく変換されます。
 
+**Example 4:**
+
+```scss
+// SCSS
+body {
+  @include _fluid(padding, 320px _rem(15px), 1024px _rem(40px));
+}
+```
+```css
+/* CSS */
+body {
+  padding: 0.9375rem;
+}
+@media (min-width: 20em) {
+  body {
+    padding: calc(3.55114vw + 0.22727rem);
+  }
+}
+@media (min-width: 64em) {
+  body {
+    padding: 2.5rem;
+  }
+}
+```
+
+例えば、画面左右の余白を流動的に変化させたい場合、親要素に影響されない `rem` 単位を使うと思います。`px` で指定してしまうと `em` へ変換されてしまうため、`_rem()` 関数を使って `px` から `rem` 値へ変換することで対応できます。
+
 
 <a name="_position()"></a>
 
